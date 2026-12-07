@@ -11,6 +11,46 @@
 body {
   font-family: var(--font-primary);
 }
+
+/* Keep the scrollbar's space reserved to avoid layout shifts when it hides. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.is-scrolling {
+  scrollbar-color: #f97316 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: transparent;
+}
+
+.is-scrolling::-webkit-scrollbar-thumb {
+  background: #f97316;
+}
+
+.is-scrolling::-webkit-scrollbar-thumb:hover {
+  background: #e96400;
+}
+
+@media (forced-colors: active) {
+  * {
+    scrollbar-color: auto;
+  }
+}
+
 .font-michroma {
   font-family: var(--font-michroma);
 }

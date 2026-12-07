@@ -50,8 +50,8 @@ function VariantDetails({ product, variant, variants, onVariantChange }) {
     );
 
   return (
-    <section className="mt-5 grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
-      <div data-scroll-reveal="left">
+    <section className="mt-5 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+      <div data-scroll-reveal="left" className="min-w-0">
         <div className="relative overflow-hidden rounded-lg bg-[#F7F8FA]">
           <FavoriteButton
             product={{
@@ -74,12 +74,12 @@ function VariantDetails({ product, variant, variants, onVariantChange }) {
           )}
         </div>
         {images.length > 0 && (
-          <div className="mt-5 flex items-center gap-4">
+          <div className="mt-5 flex min-w-0 items-center gap-2 sm:gap-4">
             <button
               type="button"
               onClick={() => moveImage(-1)}
               disabled={images.length < 2}
-              className="rounded-full p-2 disabled:opacity-30"
+              className="shrink-0 rounded-full p-2 disabled:opacity-30"
               aria-label="Previous product image"
             >
               <ChevronLeft size={18} />
@@ -111,7 +111,7 @@ function VariantDetails({ product, variant, variants, onVariantChange }) {
               type="button"
               onClick={() => moveImage(1)}
               disabled={images.length < 2}
-              className="rounded-full p-2 disabled:opacity-30"
+              className="shrink-0 rounded-full p-2 disabled:opacity-30"
               aria-label="Next product image"
             >
               <ChevronRight size={18} />
@@ -119,7 +119,7 @@ function VariantDetails({ product, variant, variants, onVariantChange }) {
           </div>
         )}
       </div>
-      <div data-scroll-reveal="right" className="lg:pt-1">
+      <div data-scroll-reveal="right" className="min-w-0 [overflow-wrap:anywhere] lg:pt-1">
         <p className="font-michroma text-xs font-semibold uppercase tracking-wide text-[#E96400]">
           {product.brand_name}
         </p>
@@ -212,7 +212,7 @@ function VariantDetails({ product, variant, variants, onVariantChange }) {
               : "Out of stock"}
           </p>
         </div>
-        <div className="mt-6 grid grid-cols-2 gap-3">
+        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div className="flex h-11 items-center justify-between rounded-md bg-[#F4F6F8] px-3">
             <button
               type="button"
@@ -276,7 +276,7 @@ function ProductContent({ product }) {
   return (
     <>
       <nav
-        className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#94A3B8]"
+        className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#94A3B8] [overflow-wrap:anywhere]"
         aria-label="Breadcrumb"
       >
         <Link to="/" className="hover:text-[#E96400]">

@@ -145,14 +145,7 @@ export default function Navbar() {
               <Heart size={20} strokeWidth={2.2} />
               <CounterBadge count={favorites.length} />
             </Link>
-            <Link
-              to="/wishlist"
-              aria-label="Wishlist"
-              className="relative cursor-pointer transition hover:text-[#F97316]"
-            >
-              <Heart size={20} strokeWidth={2.2} />
-              <CounterBadge count={favorites.length} />
-            </Link>
+            
             <Link
               to="/cart"
               aria-label="Cart"
